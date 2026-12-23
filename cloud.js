@@ -285,7 +285,7 @@ function draw(dt) {
     g.el.style.opacity = o; if (!o) continue;
     let [x, y, z] = g.p, c = Math.cos(yaw), s = Math.sin(yaw); [x, z] = [c * x - s * z, s * x + c * z]; c = Math.cos(pitch); s = Math.sin(pitch); [y, z] = [c * y - s * z, s * y + c * z];
     const d = dist - z, X = ((x * 2 / asp) / d + ox + 1) / 2 * W, Y = (1 - (y * 2 / d + oy)) / 2 * H;
-    g.el.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) translate(${g.side ? '18px,-50%' : '-50%,-30%'})`;
+    g.el.style.transform = `translate(${X.toFixed(1)}px,${(g.side ? Math.max(Y, 86) : Y).toFixed(1)}px) translate(${g.side ? '18px,-50%' : '-50%,-30%'})`;
     const doc = Y + scrollY; g.el.style.color = doc > iceBox[0] && doc < iceBox[1] ? '#062120' : doc > coralBox[0] ? '#1d0a05' : '#def3ea';
   }
 }
