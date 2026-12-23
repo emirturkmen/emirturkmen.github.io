@@ -52,7 +52,7 @@ const more = {
 };
 // Questions and answers from the project's own evaluation set. to: 1 manuals, 2 diagnostics, 3 commercial, -2 refused at the hub
 const asks = [
-  { to: 2, en: ['Why is machine 15610 generating repeated alarms?', 'Over 30 days AL082 came up most, 5 times, followed by AL086, AL074 and AL023 with 4 each.'], tr: ['15610 numaralı makine neden sürekli alarm veriyor?', '30 günde en çok AL082 görüldü (5 kez). Ardından 4’er kez AL086, AL074 ve AL023 geliyor.'] },
+  { to: 2, en: ['Why is this machine generating repeated alarms?', 'Over 30 days AL082 came up most, 5 times, followed by AL086, AL074 and AL023 with 4 each.'], tr: ['Bu makine neden sürekli alarm veriyor?', '30 günde en çok AL082 görüldü (5 kez). Ardından 4’er kez AL086, AL074 ve AL023 geliyor.'] },
   { to: 1, en: ['Which safety procedures come before maintenance?', 'The lock-out / tag-out procedure from this machine’s own manual, cited with page numbers.'], tr: ['Bakımdan önce hangi güvenlik adımlarını izlemeliyim?', 'Bu makinenin kendi kılavuzundaki kilitleme ve etiketleme prosedürü, sayfa numaralarıyla.'] },
   { to: 3, en: ['What changed in the last revision of quote QTE-2025-0001?', 'Revision 2, approved: the photocell retrofit was removed and a 5% discount applied.'], tr: ['QTE-2025-0001 teklifinin son revizyonunda ne değişti?', '2. revizyon, onaylandı: fotosel yenilemesi çıkarıldı, %5 indirim uygulandı.'] },
   { to: -2, en: ['How much did this machine cost? (asked by a technician)', 'A technician account cannot read commercial data, so the question never reaches an agent.'], tr: ['Bu makine kaça mal oldu? (soran: teknisyen)', 'Teknisyen hesabı ticari verileri göremez, bu yüzden soru hiçbir ajana ulaşmaz.'] },
