@@ -32,8 +32,6 @@ const TR = {
   g1: 'Kalenin içinden oyun görüntüsü: dolu bir stadyumda iki sarı eldiven gelen toplara uzanıyor, ekranda 7’lik kombo yazıyor',
   g2: 'Oyun menüsü: mücadele ve antrenman modları ile daha büyük eldiven gibi iki yeteneğin seçimi',
   p2: 'Kaleci olduğun bir artırılmış gerçeklik futbol oyunu. 2022–2023’te dört kişilik ekipte kariyer modunu ve backend’i geliştirdim.',
-  p6: 'Gezilecek yer, restoran ve akşam yemeği listeleri. Kimse karar veremeyince çark çevriliyor. Framework yok, derleme adımı yok.',
-  pn: 'Nereye?, yapay zekâ destekli geliştirdiğim kişisel bir uygulama.',
   eh: 'Ankara’dan Torino’ya',
   e1r: 'Bilgisayar Mühendisliği yüksek lisansı, yapay zekâ ve veri analitiği dalı', e1d: 'Eylül 2025 – sürüyor, mezuniyet Temmuz 2027',
   e2r: 'Bilgisayar Mühendisliği lisansı', e2d: 'Eylül 2018 – Mayıs 2023, Ankara', e2a: '%100 başarı bursu. Not ortalaması 4,0 üzerinden 3,72, yüksek onur öğrencisi.',
