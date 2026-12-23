@@ -29,6 +29,8 @@ const TR = {
   vn: 'Benim temel modelim: conv4’te kesilmiş ResNet18, tek eğitim. Gece fotoğrafları hâlâ zor. Nokta bulutu fikri anlatan bir çizim: Aynı yerin fotoğrafları yan yana düşmeli.',
   ph: 'Geliştirdiğim diğer işler',
   p1: 'Doğru belgenin zamana ya da o ana kadarki konuşmaya bağlı olduğu bir arama problemi. LLM for Software Engineering dersi için, beş kişilik ekip, henüz başlangıç aşamasında.',
+  g1: 'Kalenin içinden oyun görüntüsü: dolu bir stadyumda iki sarı eldiven gelen toplara uzanıyor, ekranda 7’lik kombo yazıyor',
+  g2: 'Oyun menüsü: mücadele ve antrenman modları ile daha büyük eldiven gibi iki yeteneğin seçimi',
   p2: 'Kaleci olduğun bir artırılmış gerçeklik futbol oyunu. 2022–2023’te dört kişilik ekipte kariyer modunu ve backend’i geliştirdim.',
   p3: 'Kendi bilgisayarımda çalışan bir ders sitesi: NumPy’dan PyTorch’a 73 ders ve 43 etkileşimli demo.',
   p4: 'Yapay zekâ haberlerini okumak, makine öğrenmesi, derin öğrenme ve LLM çalışmak için telefona kurulabilen bir web uygulaması. Sunucu yok, tüm veri cihazda.',
@@ -46,7 +48,7 @@ const TR = {
   ch: 'Bana ulaş', cp: 'Yazılım mühendisliği ve yapay zekâ alanında staj, yarı zamanlı ve uzaktan pozisyonlara açığım. Temmuz 2027’de mezun oluyorum.',
   copy: 'Kopyala', up: 'Başa dön',
 };
-const EN = {}; for (const e of all('[data-i]')) EN[e.dataset.i] = e.textContent;
+const EN = {}; for (const e of all('[data-i]')) EN[e.dataset.i] = e.textContent; for (const e of all('[data-alt]')) EN[e.dataset.alt] = e.alt;
 const more = {
   en: { mole: 'Mole Antonelliana, Turin', hub: 'Orchestrator', a1: 'Manuals', a2: 'Diagnostics', a3: 'Commercial', turin: 'Turin', ankara: 'Ankara', copied: 'Copied', manual: 'Select and copy', no: 'Refused' },
   tr: { mole: 'Mole Antonelliana, Torino', hub: 'Orkestratör', a1: 'Kılavuzlar', a2: 'Teşhis', a3: 'Ticari', turin: 'Torino', ankara: 'Ankara', copied: 'Kopyalandı', manual: 'Seçip kopyala', no: 'Reddedildi' },
@@ -87,8 +89,9 @@ $('pre').onclick = () => setTuned(false); $('post').onclick = () => setTuned(tru
 function speak(l) {
   lang = l; document.documentElement.lang = l;
   for (const e of all('[data-i]')) e.textContent = (l === 'tr' ? TR : EN)[e.dataset.i] ?? EN[e.dataset.i];
+  for (const e of all('[data-alt]')) e.alt = (l === 'tr' ? TR : EN)[e.dataset.alt];
   for (const e of all('[data-l]')) e.textContent = say(e.dataset.l);
-  $('lang').textContent = l === 'tr' ? 'English' : 'Türkçe'; $('lang').setAttribute('aria-label', l === 'tr' ? 'Show the site in English' : 'Siteyi Türkçe göster');
+  $('lang').textContent = l === 'tr' ? 'English' : 'Turkish'; $('lang').setAttribute('aria-label', l === 'tr' ? 'Show the site in English' : 'Show the site in Turkish');
   paint(); bars(); try { localStorage.setItem('lang', l) } catch {}
 }
 $('lang').onclick = () => { const go = () => speak(lang === 'tr' ? 'en' : 'tr'); document.startViewTransition && !still ? document.startViewTransition(go) : go() };
