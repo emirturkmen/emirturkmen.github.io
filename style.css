@@ -1,0 +1,164 @@
+/* Stacking: section grounds (0) < point cloud (1) < labels (1) < text .z (2) < bar (3).
+   Sections must not create a stacking context, or the cloud would hide behind them. */
+:root {
+  color-scheme: dark;
+  --petrol: #04282b; --ice: #def3ea; --coral: #ff6a4a; --deep: #062120; --mist: #9cc9bf;
+  --g: var(--petrol); --ink: var(--ice); --soft: var(--mist); --hot: var(--coral);
+  --pad: max(4vw, 18px);
+  --show: "Anybody", "Arial Black", sans-serif;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth; background: var(--petrol) }
+body { margin: 0; background: var(--petrol); color: var(--ink); font: 17px/1.55 "Instrument Sans", system-ui, sans-serif; overflow-x: clip }
+section { background: var(--g); color: var(--ink); --rule: color-mix(in srgb, var(--ink) 30%, transparent) }
+.ice { --g: #def3ea; --ink: #062120; --soft: #2f5a55; --hot: #c8371a }
+.coral { --g: #ff6a4a; --ink: #1d0a05; --soft: #1d0a05; --hot: #1d0a05 }
+
+#cloud { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none }
+#labels { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden }
+#labels span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; font-weight: 600; opacity: 0; will-change: transform }
+.z { position: relative; z-index: 2 }
+
+h1, h2, h3, p, ul, dl, dd { margin: 0 }
+h2 { font: 700 clamp(32px, 4.3vw, 58px)/1.04 var(--show); font-stretch: 96%; letter-spacing: -.015em; text-wrap: balance; transform-origin: 0 50% }
+h3 { font: 650 20px/1.25 var(--show); font-stretch: 104%; text-wrap: balance }
+p { max-width: 62ch; text-wrap: pretty }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; border-radius: 4px }
+.meta { display: flex; flex-wrap: wrap; gap: 2px 18px; color: var(--soft); font-size: 15px; font-weight: 550 }
+.tags, .note { color: var(--soft); font-size: 14.5px }
+.skip { position: fixed; z-index: 9; left: 12px; top: -80px; padding: 12px 18px; background: var(--ice); color: var(--deep) }
+.skip:focus { top: 12px }
+
+button, .btn { font: 600 16px/1.2 "Instrument Sans", system-ui, sans-serif; cursor: pointer }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 99px; background: var(--ink); color: var(--g); text-decoration: none; border: 1.5px solid var(--ink); transition: border-radius .35s cubic-bezier(.2, 1.6, .4, 1), background .25s, color .25s, padding .35s cubic-bezier(.2, 1.6, .4, 1) }
+.btn:hover { border-radius: 10px; padding-inline: 28px; background: var(--hot); border-color: var(--hot); color: var(--g) }
+.ghost { background: transparent; color: var(--ink) }
+
+/* Top bar takes the ground of the section under it */
+#bar { position: fixed; z-index: 3; inset: 0 0 auto; height: 60px; padding: 0 var(--pad); display: flex; align-items: center; gap: 26px; color: var(--ink); background: var(--g); transition: background .3s, color .3s }
+#bar a { text-decoration: none; font-weight: 600; font-size: 15.5px }
+.mark { font-family: var(--show); font-stretch: 112%; margin-right: auto }
+#links { display: flex; gap: 26px }
+#links a { position: relative; padding: 12px 0 }
+#links a::after { content: ""; position: absolute; inset: auto 0 8px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: 100% 0; transition: transform .35s cubic-bezier(.7, 0, .2, 1) }
+#links a:hover::after, #links a[aria-current]::after { transform: scaleX(1); transform-origin: 0 0 }
+#bar button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font-size: 15.5px }
+#lang:hover { text-decoration: underline; text-underline-offset: .3em }
+#menu { display: none }
+
+/* Hero */
+.hero { overflow: clip; min-height: 100svh; padding: 60px var(--pad) max(2.2vw, 14px); display: grid; grid-template-rows: 1fr auto; gap: 2vh }
+.intro { align-self: center; max-width: 440px; display: grid; gap: 18px }
+.lead { font: 600 clamp(24px, 2.4vw, 34px)/1.16 var(--show); font-stretch: 98%; text-wrap: balance }
+.acts { display: flex; flex-wrap: wrap; gap: 10px }
+#name { display: flex; justify-content: space-between; gap: .22em; font: 850 11.6vw/.8 var(--show); font-stretch: 100%; padding-bottom: .04em; user-select: none; white-space: nowrap }
+.word { display: flex; justify-content: space-between }
+.word i { font-style: normal; display: block; flex: none }
+
+/* Full-width sections: an open stage for the cloud, then content that slides over it */
+.stage { min-height: 100svh; padding: 100px var(--pad) 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 30px }
+.stage h2 { max-width: 12em }
+.big { display: flex; align-items: flex-end; gap: 22px; max-width: none }
+.big strong { font: 850 clamp(120px, 23vw, 340px)/.74 var(--show); font-variant-numeric: tabular-nums; letter-spacing: -.04em }
+.big span { max-width: 17em; font-size: 18px; font-weight: 550 }
+.over { background: var(--g); padding: clamp(28px, 5vw, 70px) var(--pad); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(30px, 4vw, 60px) }
+.over article { display: grid; gap: 10px; align-content: start }
+.job h3 { font-size: clamp(22px, 2.1vw, 28px) }
+.lead-job { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); column-gap: clamp(30px, 5vw, 80px) }
+.lead-job h3 { font-size: clamp(28px, 3.6vw, 48px); line-height: 1.04 }
+.lead-job .meta { grid-column: 1; align-content: start; flex-direction: column }
+.lead-job ul { grid-area: 1 / 2 / span 2; padding: 0; list-style: none; display: grid; gap: 16px; font-size: 19px; line-height: 1.45 }
+.job h3, .items h3, .edu h3 { transition: font-stretch .45s cubic-bezier(.2, .9, .3, 1) }
+
+/* Half text, half cloud */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 130svh; padding: 18svh var(--pad) }
+.split .gap { order: 2 }
+.flip .gap { order: 0 }
+.text { display: grid; gap: 22px; align-content: center }
+.demo { display: grid; gap: 12px; margin-block: 8px }
+.asks { display: grid; gap: 8px }
+.asks button { text-align: left; min-height: 48px; padding: 10px 16px; border-radius: 12px; border: 1.5px solid var(--rule); background: var(--g); color: var(--ink); line-height: 1.35; transition: padding .3s cubic-bezier(.2, 1.4, .4, 1), border-color .2s }
+.asks button:hover { border-color: var(--ink); padding-left: 24px }
+.asks button[aria-pressed=true] { background: var(--ink); color: var(--g); border-color: var(--ink); padding-left: 24px }
+.answer { min-height: 104px; padding: 14px 18px; border-radius: 12px; background: #c5e6da; display: grid; gap: 3px; align-content: center }
+.answer b { font: 650 18px/1.3 var(--show); color: var(--hot) }
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px }
+.figs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px }
+.figs dt { font-size: 14px; line-height: 1.35; color: var(--soft) }
+.figs dd { font: 750 clamp(26px, 2.7vw, 38px)/1 var(--show); white-space: nowrap }
+.seg { display: inline-flex; justify-self: start; padding: 4px; border-radius: 99px; border: 1.5px solid var(--rule) }
+.seg button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: none; color: var(--ink); transition: background .25s, color .25s }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--g) }
+.bars { display: grid; gap: 9px; margin-top: 6px }
+.bars div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr) 7.4em; gap: 12px; align-items: center; font-size: 15px }
+.bars i { height: 14px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 13%, transparent); display: block; overflow: hidden }
+.bars u { display: block; height: 100%; border-radius: 3px; background: var(--hot); transition: width .9s cubic-bezier(.2, .9, .2, 1) }
+.bars span:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 36px; margin-top: 10px }
+.items article { display: grid; gap: 7px; align-content: start }
+article:hover > h3 { font-stretch: 122% }
+
+/* Education */
+#education .stage { min-height: 92svh }
+.edu { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.edu h3 { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1 }
+.skills { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px 32px; padding-top: 34px; border-top: 1px solid var(--rule) }
+.skills dt { font: 650 17px/1.3 var(--show); margin-bottom: 6px }
+.skills dd { color: var(--soft); font-size: 15.5px }
+
+/* Contact */
+.end { min-height: 100svh; display: grid; align-items: end; padding: 58svh var(--pad) 26px }
+.foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 34px 6vw; align-items: end }
+.foot > div { display: grid; gap: 12px }
+.ways { list-style: none; padding: 0; font: 650 clamp(19px, 2.1vw, 28px)/1.2 var(--show) }
+.ways li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px }
+.ways a { padding: 9px 0; overflow-wrap: anywhere }
+.ways button { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 99px; background: none; color: var(--ink) }
+.ways button:hover { background: var(--ink); color: var(--g) }
+.fine { grid-column: 1 / -1; max-width: none; display: flex; justify-content: space-between; gap: 20px; font-size: 14.5px }
+
+/* Headings stretch into shape as they scroll in; the text is never hidden */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    section:not(.end) h2 { animation: pull linear both; animation-timeline: view(); animation-range: entry 0% cover 34% }
+    .job, .items article, .edu article, .skills div, .figs div { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100% }
+  }
+  @keyframes pull { from { transform: scaleX(.5) skewX(-14deg) } }
+  @keyframes rise { from { transform: translateY(46px) } }
+  .answer > * { animation: say .5s cubic-bezier(.2, .9, .2, 1) backwards }
+  .answer > :nth-child(2) { animation-delay: .08s }
+  @keyframes say { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 -5% 0 0) } }
+}
+
+@media (max-width: 900px) {
+  body { font-size: 16.5px }
+  #menu { display: block }
+  #links { position: fixed; inset: 60px 0 auto; padding: 10px var(--pad) 26px; flex-direction: column; gap: 0; background: var(--g); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .45s cubic-bezier(.7, 0, .2, 1), visibility 0s .45s }
+  #links.open { clip-path: inset(0); visibility: visible; transition-delay: 0s }
+  #links a { font: 700 34px/1.1 var(--show); padding: 12px 0 }
+  .hero { grid-template-rows: 50svh auto auto; gap: 18px; padding-bottom: 34px }
+  .intro { grid-row: 3; max-width: none }
+  #name { grid-row: 2; flex-direction: column; justify-content: start; gap: .16em; font-size: 16.6vw; line-height: .82 }
+  .word:first-child { align-self: start }
+  .stage { min-height: 88svh; padding-top: 84px }
+  #education .stage { min-height: 74svh }
+  #labels .side { white-space: normal; width: 9.5em; line-height: 1.25 }
+  .big { flex-direction: column; align-items: start }
+  .over, .lead-job, .edu { grid-template-columns: minmax(0, 1fr) }
+  .lead-job ul { grid-area: auto; font-size: 17px }
+  .split { display: block; padding: 0; min-height: 0 }
+  .split .gap { height: 56svh }
+  .text { background: var(--g); padding: 26px var(--pad) 60px }
+  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .foot { grid-template-columns: minmax(0, 1fr) }
+  .end { padding-top: 54svh }
+}
+@media (max-width: 520px) {
+  .items, .skills { grid-template-columns: minmax(0, 1fr) }
+  .bars div { grid-template-columns: 5.6em minmax(0, 1fr) 6.8em; gap: 9px; font-size: 14px }
+}
+.nogl .split .gap { height: 80px }
+.nogl .stage, .nogl .hero { min-height: 0 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, ::before, ::after { transition: none !important } }

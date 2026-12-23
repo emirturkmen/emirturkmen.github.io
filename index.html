@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emir Türkmen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Emir Türkmen, software engineer working on AI systems. MSc student in Computer Engineering at Politecnico di Torino, two years of production Java at MilSOFT.">
+<meta name="theme-color" content="#04282b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304282b'/%3E%3Cpath d='M16 4v5M11 27V17c0-5 5-8 5-8s5 3 5 8v10z' fill='none' stroke='%23def3ea' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='5' r='2.4' fill='%23ff6a4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#experience" data-i="skip">Skip to content</a>
+<canvas id="cloud" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="bar">
+  <a class="mark" href="#top">Emir Türkmen</a>
+  <nav id="links">
+    <a href="#experience" data-i="n1">Experience</a>
+    <a href="#arol" data-i="n2">Projects</a>
+    <a href="#education" data-i="n3">Education</a>
+    <a href="#contact" data-i="n4">Contact</a>
+  </nav>
+  <button id="lang" type="button" aria-label="Siteyi Türkçe göster">Türkçe</button>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="links" data-i="menu">Menu</button>
+</header>
+
+<main>
+<section id="top" class="hero" data-scene="0">
+  <div class="intro z">
+    <p class="lead" data-i="lead">Software engineer building AI systems, based in Turin.</p>
+    <p data-i="intro">Two years of production Java at MilSOFT. Now an MSc in Computer Engineering at Politecnico di Torino, on the AI and Data Analytics track, working on LLM agents and computer vision.</p>
+    <p class="acts"><a class="btn" href="#arol" data-i="see">See the projects</a> <a class="btn ghost" href="#contact" data-i="touch">Get in touch</a></p>
+  </div>
+  <h1 id="name" class="z" aria-label="Emir Türkmen"><span class="word" aria-hidden="true">EMIR</span><span class="word" aria-hidden="true">TÜRKMEN</span></h1>
+</section>
+
+<section id="experience" class="wide" data-scene="1">
+  <div class="stage z">
+    <h2 data-i="xh">Two years making production Java faster</h2>
+    <p class="big"><strong id="gain">3×</strong><span data-i="xg">approximate throughput gain on large data, in real customer environments</span></p>
+  </div>
+  <div class="over z">
+    <article class="job lead-job">
+      <h3>MilSOFT Software Technologies</h3>
+      <p class="meta"><span data-i="j1r">Software Engineer</span><span data-i="j1d">Aug 2023 – Sep 2025, Ankara</span></p>
+      <ul>
+        <li data-i="j1a">Optimized a multi-threaded Java network security application, cutting CPU usage and raising throughput about threefold.</li>
+        <li data-i="j1b">Resolved most of its recurring runtime failures, which made the system stable under production load.</li>
+        <li data-i="j1c">Primary full-time developer in a team of four, about 85% Java backend and 15% React, working with Scrum in a CMMI Level 5 environment.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <h3>Nurd Innovation Center</h3>
+      <p class="meta"><span data-i="intern">Software Engineer Intern</span><span data-i="j2d">Sep – Dec 2022, Ankara</span></p>
+      <p data-i="j2a">Resolved around 10 bugs across the interface, forms and backend of a Vue.js and PHP platform that connects users and companies.</p>
+    </article>
+    <article class="job">
+      <h3>HAVELSAN</h3>
+      <p class="meta"><span data-i="intern">Software Engineer Intern</span><span data-i="j3d">Jan – Apr 2022, Ankara</span></p>
+      <p data-i="j3a">Full-stack developer on Liman MYS, an open-source project. Built new extensions with Vue.js and PHP.</p>
+    </article>
+    <article class="job">
+      <h3>MilSOFT</h3>
+      <p class="meta"><span data-i="intern">Software Engineer Intern</span><span data-i="j4d">May – Sep 2021, Ankara</span></p>
+      <p data-i="j4a">Built a security-focused Java interface, front to back, and a backend parser that prepared data for analysis.</p>
+    </article>
+  </div>
+</section>
+
+<section id="arol" class="split ice" data-scene="2">
+  <div class="gap"></div>
+  <div class="text z">
+    <h2 data-i="ah">An orchestrator that sends each question to the right agent</h2>
+    <p class="meta"><span data-i="am1">Multi-agent AI for fleet management, with AROL</span><span data-i="am2">Jul – Sep 2026, team of two</span></p>
+    <p data-i="ap">An operator scans the QR code on an industrial machine and asks in plain language. The orchestrator picks one of three tool-calling agents, checks what that person is allowed to see, and answers from the data.</p>
+
+    <div class="demo">
+      <h3 data-i="dh">Ask it something</h3>
+      <div id="asks" class="asks"></div>
+      <div id="answer" class="answer" aria-live="polite"></div>
+      <p class="note" data-i="dn">Replays four of our 14 recorded test questions. The fleet data is synthetic.</p>
+    </div>
+
+    <dl class="figs">
+      <div><dt data-i="f1">test questions answered correctly</dt><dd>14/14</dd></div>
+      <div><dt data-i="f2">repeated routings to the right agent</dt><dd>36/36</dd></div>
+      <div><dt data-i="f3">average time per answer</dt><dd data-i="f3v">1.6 s</dd></div>
+      <div><dt data-i="f4">platform checks passed</dt><dd>59/59</dd></div>
+    </dl>
+
+    <p data-i="aq">We wrote the orchestration ourselves, without an agent framework, using AI-assisted development and putting our effort into architecture, validation and debugging. We also measured TF-IDF against embeddings on the manuals: TF-IDF wins when a question reuses the manual's wording, embeddings win when an operator uses their own. We presented the working system to AROL, where it was very well received.</p>
+    <p class="tags">Python, FastAPI, React, SQLite, Qwen</p>
+    <p><a class="btn" href="https://github.com/emirturkmen/Arol-Customer-Platform-Q2" data-i="code">Read the code on GitHub</a></p>
+  </div>
+</section>
+
+<section id="vpr" class="split flip" data-scene="3">
+  <div class="gap"></div>
+  <div class="text z">
+    <h2 data-i="vh">Teaching a network to recognize a place from one photo</h2>
+    <p class="meta"><span data-i="vm1">Visual place recognition, Advanced Machine Learning</span><span data-i="vm2">Dec 2026 – present, team of four</span></p>
+    <p data-i="vp">I own the global average pooling baseline and the fine-tuning study: learning rate, contrastive margin, and how much of the network to freeze. The team uses the resulting recipe for GeM, NetVLAD and SALAD too.</p>
+    <div class="demo">
+      <h3 data-i="vt">First match is the right place (Recall@1)</h3>
+      <div class="seg" role="group" aria-labelledby="vt"><button type="button" id="pre" aria-pressed="false" data-i="vpre">Pretrained</button><button type="button" id="post" aria-pressed="true" data-i="vpost">Fine-tuned</button></div>
+      <div id="bars" class="bars"></div>
+      <p class="note" data-i="vn">My baseline, ResNet18 cut at conv4, one training run. Night photos are still the hard case. The point cloud illustrates the idea: photos of one place should land together.</p>
+    </div>
+    <p class="tags">Python, PyTorch, ResNet18</p>
+  </div>
+</section>
+
+<section id="projects" class="split" data-scene="4">
+  <div class="gap"></div>
+  <div class="text z">
+    <h2 data-i="ph">Other things I have built</h2>
+    <div class="items">
+      <article><h3>RETECO, SemEval-2027 Task 1</h3><p data-i="p1">Retrieval where the right document depends on time or on the conversation so far. Early stage, team of five, for the LLM for Software Engineering course.</p><p class="tags">Python, PyTorch</p></article>
+      <article><h3>GRIP</h3><p data-i="p2">An augmented reality football game where you are the goalkeeper. I built the career mode and the backend in a team of four, 2022 to 2023.</p><p class="tags">Unity, C#, Android, iOS</p></article>
+      <article><h3>ML Akademi</h3><p data-i="p3">A study site that runs on my own computer: 73 lessons and 43 interactive demos, from NumPy to PyTorch.</p><p class="tags">Python, JavaScript</p></article>
+      <article><h3>Daily Digest</h3><p data-i="p4">An installable web app for reading AI news and studying ML, deep learning and LLM lessons. No server, all data stays on the device.</p><p class="tags">React, Vite, Tailwind</p></article>
+      <article><h3>Lofi</h3><p data-i="p5">A shared expense and debt tracker with settling up, recurring bills and spending statistics.</p><p class="tags">Next.js, Prisma, PostgreSQL</p></article>
+      <article><h3>Nereye?</h3><p data-i="p6">Lists of places, restaurants and dinners, with a wheel to spin when nobody can decide. No framework, no build step.</p><p class="tags">JavaScript, Vercel</p></article>
+    </div>
+    <p class="note" data-i="pn">The last four are personal apps, built with AI-assisted development.</p>
+  </div>
+</section>
+
+<section id="education" class="wide" data-scene="5">
+  <div class="stage z"><h2 data-i="eh">From Ankara to Turin</h2></div>
+  <div class="over z edu">
+    <article>
+      <h3>Politecnico di Torino</h3>
+      <p class="meta"><span data-i="e1r">MSc in Computer Engineering, AI and Data Analytics track</span><span data-i="e1d">Sep 2025 – present, graduating July 2027</span></p>
+      <p data-i="e1a">Machine Learning and Pattern Recognition, Advanced Machine Learning, LLM for Software Engineering, Big Data Processing and Analytics, Data Science and Database Technology.</p>
+    </article>
+    <article>
+      <h3>TOBB University of Economics and Technology</h3>
+      <p class="meta"><span data-i="e2r">BSc in Computer Engineering</span><span data-i="e2d">Sep 2018 – May 2023, Ankara</span></p>
+      <p data-i="e2a">100% merit scholarship. GPA 3.72 out of 4.0, High Honor Student.</p>
+    </article>
+    <dl class="skills">
+      <div><dt data-i="s1">Machine learning</dt><dd data-i="s1v">Python, PyTorch, scikit-learn, NumPy, computer vision, fine-tuning, model evaluation</dd></div>
+      <div><dt data-i="s2">LLM systems</dt><dd data-i="s2v">Orchestration, tool-calling agents, RAG, TF-IDF retrieval, prompt design</dd></div>
+      <div><dt data-i="s3">Backend</dt><dd data-i="s3v">Java, multi-threading, performance optimization, FastAPI, REST APIs, SQL, MongoDB</dd></div>
+      <div><dt data-i="s4">Tools</dt><dd data-i="s4v">Docker, Git, Linux, Jenkins, Maven, Jira, Apache Spark (coursework), React (basic)</dd></div>
+      <div><dt data-i="s5">Languages</dt><dd data-i="s5v">Turkish (native), English (C1, IELTS Academic 7.5), Italian (A1)</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="contact" class="end coral" data-scene="6">
+  <div class="z foot">
+    <div>
+      <h2 data-i="ch">Get in touch</h2>
+      <p data-i="cp">Open to internships, part-time and remote roles in software engineering and AI. Graduating July 2027.</p>
+    </div>
+    <ul class="ways">
+      <li><a href="mailto:turkmenemir0619@gmail.com">turkmenemir0619@gmail.com</a> <button type="button" id="copy" data-i="copy">Copy</button></li>
+      <li><a href="https://www.linkedin.com/in/emir-turkmen-86060b179">LinkedIn</a></li>
+      <li><a href="https://github.com/emirturkmen">GitHub</a></li>
+    </ul>
+    <p class="fine"><span>Emir Türkmen, 2026</span> <a href="#top" data-i="up">Back to the top</a></p>
+  </div>
+</section>
+</main>
+<script src="cloud.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
