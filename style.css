@@ -97,7 +97,7 @@ button, .btn { font: 600 16px/1.2 "Instrument Sans", system-ui, sans-serif; curs
 .bars span:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
 .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 36px; margin-top: 10px }
 .items article { display: grid; gap: 7px; align-content: start }
-.items .note { align-self: end }
+.items .note { grid-column: 1 / -1 }
 .items .grip { grid-column: 1 / -1; grid-template-columns: inherit; gap: 18px 36px; align-items: center }
 .grip > div { display: grid; gap: 7px }
 .grip img { display: block; width: 100%; height: auto; border-radius: 12px }
